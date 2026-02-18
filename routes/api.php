@@ -165,7 +165,7 @@ Route::middleware('auth:sanctum')->group(function () {
     });
     
     // ============================================
-    // ADMIN ROUTES (Réservé aux admins)
+    // ADMIN ROUTES Réservé aux admins
     // ============================================
     Route::prefix('admin')->middleware(['role:admin'])->group(function () {
         // Dashboard admin
