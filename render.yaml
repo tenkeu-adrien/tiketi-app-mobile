@@ -1,0 +1,57 @@
+# Render Blueprint - Tiketi API (Laravel 12)
+#
+# Déploiement : plan gratuit + base MySQL hébergée sur Aiven.
+# Les variables DB_* proviennent des informations de connexion de votre
+# instance Aiven (Dashboard Aiven > votre service > Overview / Connection info).
+services:
+  - type: web
+    name: tiketi-api
+    runtime: docker
+    plan: free
+    rootDir: .
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /up
+    autoDeploy: true
+
+    envVars:
+      - key: APP_NAME
+        value: Tiketi API
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: "false"
+      - key: APP_KEY
+        sync: false
+      - key: APP_URL
+        fromService:
+          type: web
+          name: tiketi-api
+          property: url
+
+      # ---------- Base de données MySQL (Aiven) ----------
+      # À renseigner dans le Dashboard Render > Service > Environment
+      # (valeurs copiées depuis Aiven > "Connection info")
+      - key: DB_CONNECTION
+        value: mysql
+      - key: DB_HOST
+        sync: false
+      - key: DB_PORT
+        sync: false
+      - key: DB_DATABASE
+        sync: false
+      - key: DB_USERNAME
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      # Chemin du certificat CA (requis si Aiven impose SSL).
+      # Si non renseigné, la connexion se fait sans SSL.
+      - key: MYSQL_ATTR_SSL_CA
+        sync: false
+
+      # ---------- Cache / sessions / queue sur la base ----------
+      - key: CACHE_STORE
+        value: database
+      - key: SESSION_DRIVER
+        value: database
+      - key: QUEUE_CONNECTION
+        value: database

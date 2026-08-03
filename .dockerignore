@@ -1,0 +1,34 @@
+# Dépendances locales (reconstruites dans le conteneur)
+/vendor
+/node_modules
+
+# Fichiers d'environnement (secrets jamais envoyés dans l'image)
+.env
+.env.*
+!.env.example
+
+# Contrôle de version
+.git
+.gitignore
+.github
+
+# Tests et build frontend (API pure)
+/tests
+/public/build
+/public/hot
+
+# Cache et logs locaux
+/storage/logs/*
+/storage/framework/cache/*
+/storage/framework/sessions/*
+/storage/framework/views/*
+!/storage/logs/.gitignore
+!/storage/framework/cache/.gitignore
+!/storage/framework/sessions/.gitignore
+!/storage/framework/views/.gitignore
+
+# Fichiers Docker
+Dockerfile
+.dockerignore
+docker/
+render.yaml
